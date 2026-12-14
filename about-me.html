@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Leo's Computers</title>
+    <link rel="stylesheet" href="style.css?v=17">
+    <link rel="icon" type="image/png" href="site_img/favicon.png?v=1">
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" class="brand-link">
+            <img src="site_img/banner.jpg" alt="Leo's Computers banner" class="brand-logo">
+            <span class="brand-name">Leo's Computers</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="showroom.php">Showroom</a>
+            <a href="about-me.html">About Me</a>
+        </nav>
+    </header>
+
+    <h1>About Me</h1>
+
+    <section class="about-card">
+        <img src="site_img/myselfie.jpg" alt="Photo of Leo" class="about-photo">
+
+        <div class="about-bio">
+            <p>
+                Born and raised in Los Angeles, I built my first computer in 2018 and
+                have always enjoyed building, taking things apart, and troubleshooting.
+                I began selling custom PCs in 2020 during the pandemic, and outside of
+                IT and PCs, I enjoy driving and working on cars.
+            </p>
+        </div>
+    </section>
+
+    <h2>My Personal Rig</h2>
+    <p>A look at my own daily-driver setup that I use for testing, gaming, and hardware work.</p>
+
+    <div class="build-grid">
+        <div class="build-card">
+            <img src="site_img/showcase1.jpg" alt="Leo's personal desktop PC build">
+            <h3>Personal Rig</h3>
+            <p>GeForce RTX 4070 Super GPU, Ryzen 7 5800X3D CPU, 32GB 4000MHz RAM</p>
+        </div>
+    </div>
+
+    <div id="image-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded build image" hidden>
+        <div class="lightbox-backdrop" data-close-lightbox></div>
+        <figure class="lightbox-content">
+            <button type="button" class="lightbox-close" data-close-lightbox aria-label="Close expanded image">&times;</button>
+            <img id="lightbox-img" src="" alt="">
+            <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+    </div>
+
+    <script>
+        const lightbox = document.getElementById("image-lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const lightboxCaption = document.getElementById("lightbox-caption");
+
+        function openLightbox(imgEl) {
+            if (!lightbox || !lightboxImg) return;
+            const card = imgEl.closest(".build-card");
+            const titleText = card ? card.querySelector("h3, h2")?.textContent?.trim() : "";
+
+            lightboxImg.src = imgEl.currentSrc || imgEl.src;
+            lightboxImg.alt = imgEl.alt || titleText || "Expanded PC build photo";
+            if (lightboxCaption) {
+                lightboxCaption.textContent = titleText || imgEl.alt || "";
+            }
+            lightbox.hidden = false;
+        }
+
+        function closeLightbox() {
+            if (!lightbox || !lightboxImg) return;
+            lightbox.hidden = true;
+            lightboxImg.src = "";
+        }
+
+        document.addEventListener("click", (event) => {
+            const clickedCardImg = event.target.closest(".build-card img");
+            if (clickedCardImg) {
+                openLightbox(clickedCardImg);
+                return;
+            }
+
+            if (event.target.closest("[data-close-lightbox]")) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && lightbox && !lightbox.hidden) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>

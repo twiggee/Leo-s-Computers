@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leo's Computers</title>
+    <link rel="stylesheet" href="style.css?v=17">
+    <link rel="icon" type="image/png" href="site_img/favicon.png?v=1">
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" class="brand-link">
+            <img src="site_img/banner.jpg" alt="Leo's Computers banner" class="brand-logo">
+            <span class="brand-name">Leo's Computers</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="showroom.php">Showroom</a>
+            <a href="about-me.html">About Me</a>
+        </nav>
+    </header>
+
+    <h1>Leo's Computers</h1>
+    <p><strong>Crafting office and gaming computers for everyone.</strong></p>
+    <p>Serving the Greater Los Angeles area since 2020</p>
+
+    <hr>
+
+    <h2>Interested in a custom build?</h2>
+    <p>
+        Fill out the form below for a free consultation! I'm happy to work
+        with your budget and needs. For builds above $750, half is due up front and the remainder on delivery.
+    </p>
+
+    <form action="submit_build.php" method="POST">
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" type="text" name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="postal_zip">Postal/ZIP code</label>
+            <input id="postal_zip" type="text" name="postal_zip" required>
+        </div>
+
+        <div class="form-group">
+            <label for="requirements">Describe your requirements, budget, preferences, etc. below</label>
+            <textarea id="requirements" name="requirements" rows="5" required></textarea>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <h2>Build Examples</h2>
+    <p>Need some inspiration? Here's some of my work! Find ready-to-go builds in the <a href="showroom.php">Showroom.</a></p>
+
+    <div class="build-grid">
+        <div class="build-card">
+            <img src="site_img/showcase1.jpg" alt="Leo's personal desktop PC build">
+            <h3>Compact Glass Tower</h3>
+            <p>Dual-tower air cooler, GeForce RTX GPU, clean cable routing</p>
+        </div>
+
+        <div class="build-card">
+            <img src="site_img/showcase3.jpg" alt="White and silver custom PC example">
+            <h3>Clean White &amp; Silver Build</h3>
+            <p>AIO liquid cooling, compact chassis, balanced gaming &amp; productivity layout</p>
+        </div>
+
+        <div class="build-card">
+            <img src="site_img/showcase6.jpg" alt="High-airflow black gaming tower example">
+            <h3>High-Airflow Gaming Tower</h3>
+            <p>Mesh front intake, tower air cooler, RGB lighting for high-FPS gaming</p>
+        </div>
+    </div>
+
+    <div id="image-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded build image" hidden>
+        <div class="lightbox-backdrop" data-close-lightbox></div>
+        <figure class="lightbox-content">
+            <button type="button" class="lightbox-close" data-close-lightbox aria-label="Close expanded image">&times;</button>
+            <img id="lightbox-img" src="" alt="">
+            <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+    </div>
+
+    <script>
+        const lightbox = document.getElementById("image-lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const lightboxCaption = document.getElementById("lightbox-caption");
+
+        function openLightbox(imgEl) {
+            if (!lightbox || !lightboxImg) return;
+            const card = imgEl.closest(".build-card");
+            const titleText = card ? card.querySelector("h3, h2")?.textContent?.trim() : "";
+
+            lightboxImg.src = imgEl.currentSrc || imgEl.src;
+            lightboxImg.alt = imgEl.alt || titleText || "Expanded PC build photo";
+            if (lightboxCaption) {
+                lightboxCaption.textContent = titleText || imgEl.alt || "";
+            }
+            lightbox.hidden = false;
+        }
+
+        function closeLightbox() {
+            if (!lightbox || !lightboxImg) return;
+            lightbox.hidden = true;
+            lightboxImg.src = "";
+        }
+
+        document.addEventListener("click", (event) => {
+            const clickedCardImg = event.target.closest(".build-card img");
+            if (clickedCardImg) {
+                openLightbox(clickedCardImg);
+                return;
+            }
+
+            if (event.target.closest("[data-close-lightbox]")) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && lightbox && !lightbox.hidden) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
